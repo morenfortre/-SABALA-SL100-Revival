@@ -1,82 +1,157 @@
 # SABALA SL-100 Revival Project
+### Restoring a discontinued smart speaker and its Oi Sofia assistant
 
-**Project goal:** investigate ways to restore the original smart functionality of the SABALA SL-100 / BX100 speaker and its Oi Sofia voice assistant.
+We are looking for developers, reverse engineers, and technology enthusiasts interested in bringing the **SABALA SL-100 / BX100** smart speaker back to life.
 
-This repository is a community handoff package for developers interested in Android reverse engineering, IoT protocols, legacy backend analysis, and software preservation.
+The goal is to restore its original smart functionality, including internet connectivity and the **Oi Sofia voice assistant**.
 
-## Current status
+## 1. Project Background
 
-This is an investigation in progress. The findings below are preliminary and should be independently verified. No working replacement backend, recovered original server, or fully functional modified APK has been completed.
+The SABALA SL-100 originally depended on an Android application and online services to provide its smart features.
 
-## Device and application
+Unfortunately, the original application and its associated server infrastructure are no longer functioning as intended.
 
-- Speaker: SABALA SL-100 (also referred to as SABALA BX100)
-- Voice assistant: Oi Sofia
-- Original Android app: SABALA
-- App version identified in our investigation: 1.2.3
-- Approximate APK size previously observed: 11.6 MB
+As a result, most of the speaker's smart features have become inaccessible.
 
-The discontinued APK may be discoverable through a web search for **SABALA 1.2.3**. Add the APK to this repository only if you have the right to redistribute it. Otherwise, share its source location privately with collaborators or document its checksum and provenance.
+Rather than abandoning this device, we want to investigate every technically viable way to restore it.
 
-## Observed behavior reported during testing
+## 2. Important Discovery: Internet Connection Successfully Tested
 
-- The speaker powers on.
-- It recognizes the wake phrase “Oi Sofia”.
-- It reports trouble connecting to the internet.
-- The setup button initiates a configuration mode and an orange LED flashes.
-- The old app's registration flow reports that email addresses are already registered.
-- Login attempts time out.
+During our investigation, we managed to use a separate test application that successfully connected the SABALA SL-100 to the internet.
 
-These are user-reported observations, not independently reproduced by outside contributors.
+However, after establishing the connection, the process requests verification from the original server.
 
-## Initial APK-analysis leads
+This verification cannot currently be completed because the original server appears to have been discontinued or become unavailable.
 
-The following identifiers and components were found during preliminary APK inspection:
+This discovery is particularly important because it demonstrates that the speaker's internet connection process can still work.
 
-- `BXDevice`
-- `DeviceControl`
-- `GetDevices`
-- `DEVICE_AUTH_CODE`
-- `DEVICE_TYPE_BOX`
-- `CHECK_DEVICE`
-- `ACCESS_TOKEN`
-- `refreshToken`
-- `libSoundAutentication_jni.so`
+The remaining challenge appears to involve server-side verification, authentication, or other backend services.
 
-The APK also contained references to these legacy-looking endpoints:
+## 3. Available Files and Applications
 
-- `47.90.43.92:8080/picotrans/request`
-- `54.224.166.129:8080/picoai/events`
+We still have access to the following materials:
 
-**Important:** their current status, ownership, purpose, and whether they are still reachable have not been verified. Do not send credentials, personal data, or device secrets to these endpoints.
+- Original SABALA Android application, version 1.2.3.
+- Test APKs used during the recovery investigation.
+- Preliminary APK analysis findings.
+- Technical identifiers and references discovered inside the original application.
 
-## What help is needed
+**The test APKs are available for developers who want to investigate how the successful internet connection was achieved.**
 
-We welcome any lawful and technically viable recovery approach, including:
+These applications have not yet been independently documented or validated by other developers. Their behavior and compatibility should be examined.
 
-1. Static and dynamic analysis of the original Android APK.
-2. Understanding the device discovery, pairing, authentication, and Wi-Fi provisioning protocols.
-3. Determining whether the original backend still exists or can be restored.
-4. Designing a compatible replacement backend, if feasible.
-5. Determining whether the speaker firmware needs changes, and whether those changes are possible without hardware modification.
-6. Rebuilding or adapting an Android application to communicate with the speaker.
-7. Assessing which original Oi Sofia features can realistically be restored.
+The original application can potentially be located through a Google search for:
 
-The preference is to preserve the original hardware and avoid physical modifications where possible.
+**SABALA 1.2.3**
 
-## Repository contents
+## 4. Preliminary Android Application Analysis
 
-- `APK_ANALYSIS.md` — preliminary application findings.
-- `SERVER_ENDPOINTS.md` — endpoint references and verification checklist.
-- `DEVICE_TESTS.md` — reported device behavior and test notes.
-- `RECOVERY_GOALS.md` — proposed technical work plan.
-- `CONTRIBUTING.md` — how interested developers can help.
+During the initial APK investigation, we identified the following components and references:
 
-## Contact / collaboration
+```text
+BXDevice
+DeviceControl
+GetDevices
+DEVICE_AUTH_CODE
+DEVICE_TYPE_BOX
+CHECK_DEVICE
+ACCESS_TOKEN
+refreshToken
+libSoundAutentication_jni.so
+```
 
-This project is seeking technically experienced collaborators. Please open an issue or discussion with:
-- your relevant experience;
-- the recovery approach you would investigate;
-- any additional logs or evidence needed.
+These identifiers suggest the presence of device control, authentication, and communication mechanisms worth investigating.
 
-Please do not upload private credentials, account tokens, personal information, or copyrighted APKs unless redistribution is authorized.
+## 5. Previous Server References
+
+The original APK contains references to the following endpoints:
+
+```text
+47.90.43.92:8080/picotrans/request
+54.224.166.129:8080/picoai/events
+```
+
+Their current status and exact purpose have not yet been verified.
+
+### Possible AWS Infrastructure
+
+During our research, we also found indications that the original cloud infrastructure may have relied on Amazon Web Services (AWS).
+
+Some of the architecture and service concepts appeared similar to those used by voice-assistant platforms such as Amazon Alexa.
+
+However, we have not confirmed that SABALA used Alexa's infrastructure or the same backend services.
+
+This remains an important research lead.
+
+## 6. Why the Investigation Was Paused
+
+I am the person who initiated this recovery project, but I am not an experienced programmer.
+
+I managed to obtain access to a free cloud-service plan for only three days.
+
+Unfortunately, this was not enough time to investigate the infrastructure in depth.
+
+Due to my limited financial resources, I could not continue using paid cloud services or explore the infrastructure further.
+
+That is why I am now looking for experienced developers who might be willing to continue this investigation collaboratively.
+
+## 7. Current Device Behavior
+
+The following behavior has been observed:
+
+- The speaker powers on normally.
+- It recognizes the "Oi Sofia" wake phrase.
+- It reports problems connecting to the original online services.
+- The configuration button activates setup mode.
+- An orange LED flashes during configuration.
+- The original application's registration process reports that email addresses are already registered.
+- Login attempts eventually time out.
+
+The separate test application has demonstrated that internet connectivity is possible, but full server verification remains unresolved.
+
+## 8. What We Want to Achieve
+
+We welcome any technically viable recovery approach.
+
+Our objectives include:
+
+1. Investigating the test APKs and reproducing the successful internet connection.
+2. Understanding the original server-verification process.
+3. Reverse engineering the original Android application.
+4. Identifying the communication protocols used by the speaker.
+5. Investigating the original AWS-related infrastructure.
+6. Determining whether the original backend can be recovered.
+7. Developing a compatible alternative backend if necessary.
+8. Restoring the original Oi Sofia assistant functionality.
+9. Preserving the original hardware whenever possible.
+
+We are not restricted to a single recovery method. Any solution that brings the speaker's original smart capabilities back is welcome.
+
+## 9. Looking for Collaborators
+
+We are particularly interested in hearing from people experienced in:
+
+- Android reverse engineering.
+- APK analysis and modification.
+- IoT communication protocols.
+- AWS and cloud infrastructure.
+- Backend and API development.
+- Embedded systems.
+- Firmware analysis.
+- Voice assistant integration.
+
+We can provide the original application, test APKs, and preliminary investigation findings to help interested developers understand the project.
+
+## 10. Final Message
+
+The SABALA SL-100 still has potential.
+
+We have already made progress, including successfully connecting the speaker to the internet using a test application.
+
+What we need now is someone with the technical experience to investigate the missing server verification and determine how to restore the remaining smart features.
+
+**This project is about preserving an older device and bringing its original capabilities back instead of letting it become obsolete.**
+
+Any technical contribution, investigation, suggestion, or collaboration is greatly appreciated.
+
+Thank you for your interest in the SABALA SL-100 Revival Project!
